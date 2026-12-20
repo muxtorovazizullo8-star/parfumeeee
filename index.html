@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="uz"><head><meta charset="utf-8"><title>Faberlic</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#0d0b0e;--s:#18151a;--s2:#221e25;--fg:#f4efe9;--mut:#9a9299;--gold:#cfae72;--gold2:#a8864d;--line:#ffffff14;--ink:#1a1307}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px Inter,system-ui,sans-serif;padding:env(safe-area-inset-top,0px) 16px calc(110px + env(safe-area-inset-bottom,0px))}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0 6px}
+.logo{font:600 26px "Cormorant Garamond",Georgia,serif;letter-spacing:.32em;color:var(--gold)}
+.sub{color:var(--mut);font-size:12px;letter-spacing:.18em;text-transform:uppercase;margin:0 0 16px}
+.ib{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:var(--s);color:var(--fg);display:grid;place-items:center;font-size:17px;text-decoration:none;cursor:pointer}
+.hd{display:flex;gap:8px}
+.q,.in{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);background:var(--s);color:var(--fg);font:inherit;outline:0;margin-bottom:8px}
+.q{margin-bottom:18px}.q:focus,.in:focus{border-color:var(--gold)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.card{background:var(--s);border:1px solid var(--line);border-radius:20px;overflow:hidden;cursor:pointer;animation:up .45s both}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.ph{aspect-ratio:4/5;background:linear-gradient(145deg,var(--s2),var(--s));display:grid;place-items:center;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;display:block}
+.mono{font:600 54px "Cormorant Garamond",Georgia,serif;color:var(--gold);opacity:.7}
+.info{padding:12px 12px 14px;position:relative}
+.nm{font:600 18px/1.15 "Cormorant Garamond",Georgia,serif;margin:0 0 2px}
+.vl,.m{color:var(--mut);font-size:12px}.m{font-size:13px}
+.pr{margin-top:6px;font-weight:600;color:var(--gold)}
+.plus{position:absolute;right:10px;bottom:12px;width:34px;height:34px;border-radius:50%;border:0;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font-size:20px;cursor:pointer}
+.bar{position:fixed;left:16px;right:16px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:5}
+.cta{width:100%;border:0;border-radius:18px;padding:16px 20px;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font:600 16px Inter,sans-serif;display:flex;justify-content:space-between;cursor:pointer;box-shadow:0 10px 30px #0006}
+.shade{position:fixed;inset:0;background:#000a;z-index:10;display:flex;align-items:flex-end;animation:fd .25s}
+@keyframes fd{from{opacity:0}}
+.sheet{background:var(--bg);width:100%;max-height:92%;overflow:auto;border-radius:26px 26px 0 0;padding:10px 18px calc(22px + env(safe-area-inset-bottom,0px));border-top:1px solid var(--line);animation:sl .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes sl{from{transform:translateY(60px);opacity:0}}
+.grab{width:42px;height:4px;border-radius:4px;background:var(--line);margin:0 auto 14px}
+.big{width:100%;aspect-ratio:1;border-radius:20px;margin-bottom:14px}.big img{border-radius:20px}
+h2{font:600 28px "Cormorant Garamond",Georgia,serif;margin:0 0 4px}
+h3{font:600 12px Inter;letter-spacing:.16em;text-transform:uppercase;color:var(--mut);margin:20px 0 8px}
+.row{display:flex;align-items:center;gap:10px;margin:8px 0}.g{flex:1}
+.qty{display:flex;align-items:center;gap:12px}.qty button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line);background:var(--s);color:var(--fg);font-size:16px;cursor:pointer}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.seg button,.btn{padding:12px;border-radius:12px;border:1px solid var(--line);background:var(--s);color:var(--fg);font:500 14px Inter;cursor:pointer}
+.seg button.on{border-color:var(--gold);color:var(--gold)}
+.btn.p{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);border:0;width:100%;padding:15px;font-weight:600;font-size:16px;margin-top:10px;border-radius:16px}
+.up{display:block;border:1px dashed var(--gold2);border-radius:14px;padding:14px;text-align:center;color:var(--gold);cursor:pointer;margin-bottom:8px}
+.up img{max-width:100%;max-height:150px;border-radius:10px;display:block;margin:0 auto 6px}
+.ok{text-align:center;padding:30px 0}.ok .mono{font-size:70px;opacity:1}
+.own{display:block;text-align:center;margin-top:28px;color:var(--mut);font-size:12px;cursor:pointer}
+.ord{background:var(--s);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;font-size:14px}
+</style></head><body>
+<header><div class="logo">FABERLIC</div><div class="hd" id="hd"></div></header>
+<p class="sub">Kosmetika, parfyumeriya va uy uchun</p>
+<input class="q" id="q" placeholder="Mahsulot izlash…">
+<main class="grid" id="grid"></main>
+<a class="own" id="own">Egasi uchun</a>
+<div class="bar" id="bar"></div><div id="ov"></div>
+<script>
+const SB_URL="https://gwkjngnrwwtociwurtmr.supabase.co",SB_KEY="sb_publishable__PqTX_iHNWkUNicoiDAn5g_VkKU7tEq";
+const sb=supabase.createClient(SB_URL,SB_KEY);
+const fmt=n=>Number(n).toLocaleString("ru-RU")+" soʻm";
+let P=[],S={phone:"998901165771",pay:{click:true,payme:true,cash:true}},cart={},admin=false,pay="cash",term="",loaded=false;
+const $=i=>document.getElementById(i);
+try{Telegram.WebApp.ready();Telegram.WebApp.expand();Telegram.WebApp.setHeaderColor("#0d0b0e");Telegram.WebApp.setBackgroundColor("#0d0b0e")}catch(e){}
+function h(t,p,...k){const e=document.createElement(t);for(const[a,v]of Object.entries(p||{})){if(a.startsWith("on"))e.addEventListener(a.slice(2),v);else if(a==="style")e.style.cssText=v;else if(a in e)e[a]=v;else e.setAttribute(a,v)}for(const c of k.flat())if(c!=null)e.append(c);return e}
+const ph=(p,c="")=>h("div",{className:"ph "+c},p.img&&/^https:/.test(p.img)?h("img",{src:p.img,alt:"",loading:"lazy"}):h("span",{className:"mono"},(p.name||"F")[0]));
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>P.reduce((s,p)=>s+(cart[p.id]?p.price*cart[p.id]:0),0);
+function add(id,n=1){cart[id]=(cart[id]||0)+n;if(cart[id]<=0)delete cart[id];grid();bar()}
+function grid(){
+ const t=term.toLowerCase(),L=P.filter(p=>p.name.toLowerCase().includes(t));
+ if(!loaded){$("grid").replaceChildren(h("p",{className:"m"},"Yuklanmoqda…"));return}
+ if(!L.length){$("grid").replaceChildren(h("p",{className:"m"},P.length?"Hech narsa topilmadi":"Hozircha mahsulot yoʻq"));return}
+ $("grid").replaceChildren(...L.map((p,i)=>h("div",{className:"card",style:"animation-delay:"+Math.min(i,8)*50+"ms",onclick:()=>detail(p)},ph(p),h("div",{className:"info"},h("p",{className:"nm"},p.name),h("div",{className:"vl"},p.vol||"\u00a0"),h("div",{className:"pr"},fmt(p.price)),h("button",{className:"plus",onclick:e=>{e.stopPropagation();add(p.id)}},"+")))));
+}
+function bar(){$("bar").replaceChildren(...(count()?[h("button",{className:"cta",onclick:cartSheet},h("span",{},"Savat · "+count()+" ta"),h("span",{},fmt(total())))]:[]))}
+function hd(){
+ $("hd").replaceChildren(...(admin?[h("button",{className:"ib",onclick:adminSheet},"⚙")]:[]),h("a",{className:"ib",href:"tel:+"+S.phone},"☎"));
+ $("own").textContent=admin?"":"Egasi uchun";
+}
+function sheet(...k){
+ const close=()=>$("ov").replaceChildren();
+ const o=h("div",{className:"shade",onclick:e=>{if(e.target===o)close()}},h("div",{className:"sheet"},h("div",{className:"grab"}),...k));
+ $("ov").replaceChildren(o);return close;
+}
+function detail(p){const c=sheet(ph(p,"big"),h("h2",{},p.name),h("div",{className:"vl"},p.vol||""),h("p",{className:"m"},p.descr||""),h("div",{className:"pr",style:"font-size:20px"},fmt(p.price)),h("button",{className:"btn p",onclick:()=>{add(p.id);c()}},"Savatga qoʻshish"))}
+function cartSheet(){
+ const items=P.filter(p=>cart[p.id]);if(!items.length){$("ov").replaceChildren();return}
+ const names={click:"Click",payme:"Payme",cash:"Naqd"},on=Object.keys(names).filter(k=>S.pay[k]);if(!on.includes(pay))pay=on[0];
+ const nm=h("input",{className:"in",placeholder:"Ismingiz"}),tel=h("input",{className:"in",type:"tel",placeholder:"Telefon raqamingiz"}),err=h("div",{className:"m",style:"color:#e5736b"});
+ const seg=h("div",{className:"seg"},on.map(k=>h("button",{className:pay===k?"on":"",onclick:e=>{pay=k;seg.querySelectorAll("button").forEach(b=>b.className="");e.target.className="on"}},names[k])));
+ const btn=h("button",{className:"btn p",onclick:async()=>{
+  if(!nm.value.trim()||!tel.value.trim()){err.textContent="Ism va telefonni kiriting";return}
+  btn.disabled=true;err.textContent="";
+  const o={name:nm.value.trim(),phone:tel.value.trim(),pay,total:total(),items:items.map(p=>({n:p.name,q:cart[p.id],p:p.price}))};
+  const r=await sb.from("orders").insert(o);
+  if(r.error){err.textContent="Yuborilmadi, qayta urinib koʻring";btn.disabled=false;return}
+  cart={};grid();bar();
+  sheet(h("div",{className:"ok"},h("div",{className:"mono"},"✓"),h("h2",{},"Rahmat!"),h("p",{className:"m"},"Buyurtmangiz qabul qilindi. Tez orada bogʻlanamiz.")),h("button",{className:"btn p",onclick:()=>$("ov").replaceChildren()},"Yopish"));
+ }},"Buyurtma berish");
+ sheet(h("h2",{},"Savat"),...items.map(p=>h("div",{className:"row"},h("div",{className:"g"},h("div",{},p.name),h("div",{className:"m"},fmt(p.price))),h("div",{className:"qty"},h("button",{onclick:()=>{add(p.id,-1);cartSheet()}},"−"),cart[p.id],h("button",{onclick:()=>{add(p.id);cartSheet()}},"+")))),
+  h("h3",{},"Toʻlov usuli"),seg,h("h3",{},"Aloqa"),nm,tel,err,
+  h("div",{className:"row"},h("div",{className:"g m"},"Jami"),h("b",{style:"font-size:20px;color:var(--gold)"},fmt(total()))),btn);
+}
+function loginSheet(){
+ const em=h("input",{className:"in",type:"email",placeholder:"Pochta"}),pw=h("input",{className:"in",type:"password",placeholder:"Parol"}),err=h("div",{className:"m",style:"color:#e5736b"});
+ sheet(h("h2",{},"Egasi kirishi"),em,pw,err,h("button",{className:"btn p",onclick:async()=>{
+  const r=await sb.auth.signInWithPassword({email:em.value.trim(),password:pw.value});
+  if(r.error){err.textContent="Pochta yoki parol notoʻgʻri";return}
+  admin=true;hd();adminSheet();
+ }},"Kirish"));
+}
+async function savePay(){await sb.from("settings").upsert({key:"shop",value:S})}
+async function adminSheet(){
+ const nm=h("input",{className:"in",placeholder:"Mahsulot nomi"}),pr=h("input",{className:"in",type:"number",placeholder:"Narxi (soʻm)"}),vl=h("input",{className:"in",placeholder:"Hajmi, masalan 50 ml"}),ds=h("input",{className:"in",placeholder:"Qisqa tavsif (ixtiyoriy)"}),st=h("div",{className:"m"});
+ const fi=h("input",{type:"file",accept:"image/*",style:"display:none"}),up=h("label",{className:"up"},"📷 Rasm tanlash",fi);
+ fi.onchange=()=>{if(fi.files[0]){up.replaceChildren(h("img",{src:URL.createObjectURL(fi.files[0]),alt:""}),"Rasmni almashtirish",fi)}};
+ const save=h("button",{className:"btn p",onclick:async()=>{
+  if(!nm.value||!pr.value){st.textContent="Nom va narxni kiriting";return}
+  save.disabled=true;let url=null;
+  if(fi.files[0]){st.textContent="Rasm yuklanmoqda…";const path=Date.now()+".jpg",u=await sb.storage.from("images").upload(path,await shrink(fi.files[0]),{contentType:"image/jpeg"});
+   if(u.error){st.textContent="Rasm yuklanmadi";save.disabled=false;return}url=sb.storage.from("images").getPublicUrl(path).data.publicUrl}
+  const r=await sb.from("products").insert({name:nm.value,price:+pr.value,vol:vl.value,descr:ds.value,img:url});
+  if(r.error){st.textContent="Saqlanmadi";save.disabled=false;return}
+  await load();adminSheet();
+ }},"Qoʻshish");
+ const pays=[["click","Click"],["payme","Payme"],["cash","Naqd pul"]].map(([k,l])=>h("label",{className:"row"},h("input",{type:"checkbox",checked:!!S.pay[k],onchange:e=>{S.pay[k]=e.target.checked;savePay()}}),l));
+ const rows=P.map(p=>h("div",{className:"row"},h("div",{style:"width:44px;height:44px;border-radius:10px;overflow:hidden;flex:none"},ph(p)),h("div",{className:"g"},p.name),h("input",{className:"in",type:"number",value:p.price,style:"width:104px;margin:0",onchange:async e=>{await sb.from("products").update({price:+e.target.value}).eq("id",p.id);load()}}),h("button",{className:"ib",onclick:async()=>{if(!confirm("Oʻchirilsinmi?"))return;await sb.from("products").delete().eq("id",p.id);await load();adminSheet()}},"✕")));
+ sheet(h("h2",{},"Boshqaruv"),h("button",{className:"btn",style:"width:100%;margin-top:8px",onclick:ordersSheet},"📦 Buyurtmalar"),h("h3",{},"Yangi mahsulot"),up,nm,pr,vl,ds,save,st,h("h3",{},"Mahsulotlar va narxlar"),...(rows.length?rows:[h("p",{className:"m"},"Hozircha mahsulot yoʻq")]),h("h3",{},"Toʻlov usullari"),...pays,h("button",{className:"btn",style:"width:100%;margin-top:18px",onclick:async()=>{await sb.auth.signOut();admin=false;hd();$("ov").replaceChildren()}},"Chiqish"));
+}
+async function ordersSheet(){
+ const r=await sb.from("orders").select("*").order("created_at",{ascending:false}).limit(30),names={click:"Click",payme:"Payme",cash:"Naqd"};
+ sheet(h("h2",{},"Buyurtmalar"),...((r.data||[]).length?r.data.map(o=>h("div",{className:"ord"},h("b",{},o.name+" · "+o.phone),h("div",{className:"m"},new Date(o.created_at).toLocaleString("ru-RU")+" · "+(names[o.pay]||o.pay)),h("div",{},(o.items||[]).map(i=>i.n+" ×"+i.q).join(", ")),h("div",{className:"pr"},fmt(o.total)))):[h("p",{className:"m"},"Hozircha buyurtma yoʻq")]),h("button",{className:"btn",style:"width:100%;margin-top:12px",onclick:adminSheet},"Orqaga"));
+}
+function shrink(file){return new Promise(r=>{const i=new Image();i.onload=()=>{const k=Math.min(1,900/Math.max(i.width,i.height)),c=document.createElement("canvas");c.width=i.width*k;c.height=i.height*k;c.getContext("2d").drawImage(i,0,0,c.width,c.height);c.toBlob(r,"image/jpeg",.82)};i.src=URL.createObjectURL(file)})}
+async function load(){
+ const a=await sb.from("products").select("*").order("created_at",{ascending:false});if(a.data)P=a.data;
+ const s=await sb.from("settings").select("value").eq("key","shop").maybeSingle();
+ if(s.data){const v=s.data.value;S={...S,...v,pay:{...S.pay,...(v.pay||{})}}}
+ loaded=true;grid();hd();bar();
+}
+$("q").oninput=e=>{term=e.target.value;grid()};
+$("own").onclick=loginSheet;
+hd();grid();bar();
+sb.auth.getSession().then(r=>{admin=!!r.data.session;hd()});
+load();
+</script></body></html>
